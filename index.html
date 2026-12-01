@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Birthday Surprise for Mashaheer ❤️</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<main class="website">
+
+    <!-- SCREEN 1: WELCOME -->
+
+    <section class="screen active" id="screen1">
+
+        <div class="welcome-content">
+
+            <div class="heart-decoration">♡</div>
+
+            <p class="eyebrow">A LITTLE SURPRISE FOR SOMEONE SPECIAL</p>
+
+            <h1>Are You Ready?</h1>
+
+            <p class="description">
+                I have something special waiting for you.
+                But first, promise me you'll smile! ❤️
+            </p>
+
+            <button class="main-button" id="openButton">
+                3... 2... 1... OPEN ❤️
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCREEN 2: BIRTHDAY REVEAL -->
+
+    <section class="screen birthday-screen" id="screen2">
+
+        <div class="confetti-container" id="confetti"></div>
+
+        <div class="birthday-content">
+
+            <p class="eyebrow">A SPECIAL DAY FOR A SPECIAL PERSON</p>
+
+            <h2 class="date-title">DECEMBER 3RD</h2>
+
+            <div class="birthday-number">24</div>
+
+            <h1 class="birthday-heading">
+                Happy Birthday,
+                <span>Mashaheer!</span>
+            </h1>
+
+            <p class="description">
+                24 years of being amazing.
+                And somehow, still my favourite headache! 😂❤️
+            </p>
+
+            <div class="floating-hearts">♥ ♥ ♥</div>
+
+            <button class="main-button next-button" data-next="3">
+                There's something I want to ask you →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCREEN 3: MARRIAGE PROPOSAL -->
+
+    <section class="screen proposal-screen" id="screen3">
+
+        <div class="proposal-content">
+
+            <p class="eyebrow">NOW THAT YOU'RE 24...</p>
+
+            <div class="ring">💍</div>
+
+            <h1>You're officially old enough to get married! 😂</h1>
+
+            <h2>So... do you want to marry me?</h2>
+
+            <p class="description">
+                Think carefully. Your answer matters! 🤭
+            </p>
+
+            <div class="proposal-buttons">
+
+                <button class="yes-button" id="yesButton">
+                    YES! ❤️
+                </button>
+
+                <button class="no-button" id="noButton">
+                    NO 🙈
+                </button>
+
+            </div>
+
+            <p class="small-note">
+                Choose wisely... 😉
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCREEN 4: YES RESPONSE -->
+
+    <section class="screen yes-screen" id="screen4">
+
+        <div class="yes-content">
+
+            <div class="big-heart">❤️</div>
+
+            <p class="eyebrow">WELL, WELL, WELL...</p>
+
+            <h1>You Said YES! 😂</h1>
+
+            <div class="message-card">
+
+                <p>
+                    Look at you! You're all grown up now,
+                    and you're already trying to make me marry you! 😂❤️
+                </p>
+
+                <p>
+                    Fine, I can marry you. I know you can't
+                    live without me, so let me do you a favour
+                    and marry you!
+                </p>
+
+                <p>
+                    After all, who else is going to take care
+                    of you like I do? 🤭❤️
+                </p>
+
+            </div>
+
+            <button class="main-button next-button" data-next="5">
+                One more surprise for you →
+            </button>
+
+        </div>
+
+    </section>
+
+<!-- SCREEN 5: SEVEN PERSONAL MEMORIES -->
+
+<section class="screen memories-screen" id="screen5">
+
+    <div class="single-memory">
+
+        <p class="eyebrow">A LITTLE COLLECTION OF MEMORIES</p>
+
+        <h1>My Favourite Person 📸</h1>
+
+        <div class="single-photo-frame">
+            <img id="memoryImage"
+                 src="assets/images/mashaheer/mash7.jpeg"
+                 alt="Our special memory">
+        </div>
+
+        <p class="memory-count" id="memoryCount">
+            MEMORY 1 OF 7
+        </p>
+
+        <h2 id="memoryTitle">A Little Memory of You ❤️</h2>
+
+        <p class="memory-message" id="memoryMessage">
+            Every picture of you holds a special place in my heart.
+            You make even ordinary moments beautiful.
+        </p>
+
+        <button class="main-button" id="memoryNext">
+            Next Memory ❤️ →
+        </button>
+
+    </div>
+
+</section>
+
+
+    <!-- SCREEN 6: BIRTHDAY CAKE -->
+
+    <section class="screen cake-screen" id="screen6">
+
+        <div class="cake-content">
+
+            <p class="eyebrow">ONE LAST THING...</p>
+
+            <h1>Make a Wish! 🎂</h1>
+
+            <p class="description">
+                Close your eyes, make your biggest wish
+                and get ready to blow out your candles.
+            </p>
+
+            <div class="cake-illustration">
+
+                <div class="candles" id="candles">
+
+                    <div class="candle">
+                        <span class="flame"></span>
+                    </div>
+
+                    <div class="candle">
+                        <span class="flame"></span>
+                    </div>
+
+                    <div class="candle">
+                        <span class="flame"></span>
+                    </div>
+
+                </div>
+
+                <div class="cake-top"></div>
+                <div class="cake-middle"></div>
+                <div class="cake-bottom"></div>
+
+            </div>
+
+            <div class="cake-buttons">
+
+                <button class="main-button" id="musicButton">
+                    ♫ Play Birthday Song
+                </button>
+
+                <button class="main-button blow-button" id="blowButton">
+                    🌬️ Blow Out Candles
+                </button>
+
+            </div>
+
+            <p id="wishMessage"></p>
+
+            <audio id="birthdayAudio" src="assets/audio/brdy.ogg" preload="auto"></audio>
+
+        </div>
+        <div class="wish-reveal-wrap">
+    <button id="marriageStartBtn"
+            class="wish-reveal-btn"
+            style="display: none;"
+            onclick="openMarriageCertificate()">
+
+        <span class="wish-heart">💗</span>
+
+        <span class="wish-button-text">
+            One More Surprise...
+            <small>There's something special waiting for you</small>
+        </span>
+
+        <span class="wish-arrow">➜</span>
+    </button>
+</div>
+    </section>
+
+<!-- SCREEN 7: MARRIAGE CERTIFICATE -->
+<section class="screen wedding-screen" id="screen7">
+
+    <div class="wedding-content">
+
+        <p class="wedding-label">A LITTLE SURPRISE FOR YOU ❤️</p>
+
+        <h1>Our Little Love Story</h1>
+
+        <div class="dolls">
+            <div class="doll">
+                <div class="doll-image">👰🏻‍♀️</div>
+                <h3>My Beautiful Self</h3>
+                <p>The Bride ❤️</p>
+                <div class="thumbprint signed">❤️</div>
+                <small>Already signed by me!</small>
+            </div>
+
+            <div class="doll">
+                <div class="doll-image">🤵🏻</div>
+                <h3>My Favourite Boy</h3>
+                <p>The Groom 💗</p>
+
+                <button class="thumbprint"
+                        id="groomThumb"
+                        onclick="signCertificate()">
+                    👆
+                </button>
+
+                <small id="signHint">Tap here to sign!</small>
+            </div>
+        </div>
+
+        <div class="certificate">
+            <h2>💍 Marriage Certificate 💍</h2>
+
+            <p>
+                This certifies that two crazy people
+                have officially decided to stay together,
+                annoy each other and love each other forever.
+            </p>
+
+            <h3>BRIDE ❤️ & GROOM ❤️</h3>
+
+            <p>Signed with love, sealed with happiness.</p>
+            <p id="certificateStatus">Waiting for the groom's signature...</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SCREEN 8: OFFICIALLY MARRIED -->
+<section class="screen wedding-screen" id="screen8">
+
+    <div class="celebration">
+
+        <div class="wedding-ring">💍</div>
+
+        <h1>FINALLY! ❤️</h1>
+
+        <h2>Officially, We Are Married!</h2>
+
+        <div class="couple-dolls">👰🏻‍♀️ ❤️ 🤵🏻</div>
+
+        <h2>Congratulations, Mr. Husband! 🥹</h2>
+
+        <p>
+            You're so lucky to have me as your wife!
+            Now get ready for a lifetime of my love,
+            my drama, my endless talks and my silly
+            little demands. There's no escape now! 😂💕
+        </p>
+<h3>Forever Yours, Your Wife ❤️</h3>
+
+<div id="confettiArea"></div>
+
+<!-- BUTTON TO OPEN LOVE LETTER -->
+<button class="letter-start-btn" onclick="openLoveLetter()">
+    One Last Thing, My Husband... 💌
+</button>
+
+</div>
+</section>
+
+<!-- SCREEN 9: MY LOVE LETTER -->
+<section class="screen letter-screen" id="screen9">
+
+    <div class="letter-container">
+
+        <p class="letter-small-heading">FROM MY HEART TO YOURS ❤️</p>
+
+        <h1>A Little Letter For You</h1>
+
+        <p class="letter-intro">
+            Some feelings deserve more than just words...
+        </p>
+
+        <div class="envelope-wrapper" id="envelopeWrapper"
+             onclick="openEnvelope()">
+
+            <div class="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body">💌</div>
+            </div>
+
+            <p class="envelope-hint">
+                Tap the envelope to open your letter
+            </p>
+
+        </div>
+
+        <div class="love-letter" id="loveLetter">
+
+            <div class="letter-paper">
+
+                <p class="letter-date">To My Favourite Person ❤️</p>
+
+                <h2>My Dearest Husband,</h2>
+
+                <p>
+                    I honestly don't know where to begin because I have so much I want to tell you. 
+                    First of all, happy birthday to the person who has become such an important part of my life.
+                     I hope you know how special you are to me and how much you mean to me.
+                </p>
+
+                <p>
+                   You are not just someone I talk to every day; you are someone whose presence makes my days better. 
+                   Even the smallest things about you make me smile. 
+                   Your messages, your voice, your silly talks, your smile and even the little things you do without realising them —
+                    they all mean something to me
+                </p>
+
+                <p>
+                    I want you to know that you are genuinely special. I love the person you are,
+                     and I hope you never feel like you are ordinary or replaceable because you are special to me.
+                     . There is only one you, and I feel so lucky that I got to know you and have you in my life.
+                </p>
+
+                <p>
+                I know you've been really busy nowadays and have a lot of work to do. Even after finishing all your work, when you finally text me around 11:30 or 12, sometimes I feel so guilty because instead of telling you to get some sleep, I end up telling you all my *bak bak* stories. ❤️‍🩹
+                I know how much you love your sleep, and you know it's my biggest sauthan 😂❤️. But still, you try to fight your sleep and stay awake just to talk to me, sometimes until 1 AM. 
+                Thank you for sacrificing your precious sleep and making time for us, even when you're tired and have so much going on. I hope you know how much that means to me. I genuinely appreciate every little effort you make just to spend some time with me. 🥹🫂❤️
+                </p>
+
+                <p>
+                    I don't expect our journey to be perfect. I just
+                    want us to keep choosing each other, understanding
+                    each other and standing beside each other through
+                    everything.
+                </p>
+
+                <p>
+                    Thank you for being best part of my life and the
+                    person with whom I want to create a million more
+                    memories and spend rest of my life
+                </p>
+
+                 <p>
+                    I wish you all the happiness you deserve. I hope you achieve everything you've been working towards. I hope you stay healthy, keep smiling and never lose that beautiful little spark that makes you who you are. And whenever life gets difficult,
+                     I hope you always remember that someone believes in you so much and wants to see you succeed. and if u face any problem just remember ur girl is there for u and support u no matter what.i will always be there for you. ❤️
+                </p>
+                <p>
+                    And remember, since we married just now , you're stuck with me now.
+                    No returns, no exchanges! 😂💕 
+                </p>
+
+                <h2 class="letter-ending">
+                    I love you endlessly. ❤️
+                </h2>
+
+                <p class="letter-signature">
+                    Forever yours,<br>
+                    Your Wife 💗
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- PAGE INDICATOR -->
+
+    <div class="page-dots">
+
+        <span class="dot active-dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+
+    </div>
+
+</main>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

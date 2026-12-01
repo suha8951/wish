@@ -1,0 +1,1231 @@
+
+/* =========================
+   GLOBAL DESIGN
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: #fff0f1;
+    color: #38252b;
+    font-family: "DM Sans", sans-serif;
+}
+
+.website {
+    width: 100%;
+    height: 100dvh;
+    position: relative;
+    overflow: hidden;
+}
+
+.screen {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 22px 65px;
+    text-align: center;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.screen.active {
+    display: flex;
+    animation: pageEnter 0.8s ease both;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #a65a70;
+    margin-bottom: 20px;
+}
+
+h1, h2 {
+    font-family: "Playfair Display", serif;
+}
+
+.description {
+    color: #806a72;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 20px auto;
+    max-width: 550px;
+}
+
+
+/* =========================
+   BUTTON DESIGN
+========================= */
+
+.main-button {
+    border: none;
+    background: #8c1646;
+    color: white;
+    padding: 15px 28px;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 8px 20px #8c164630;
+}
+
+.main-button:hover {
+    transform: translateY(-4px);
+    background: #641033;
+    box-shadow: 0 12px 25px #8c164640;
+}
+
+.next-button {
+    margin-top: 25px;
+}
+
+
+/* =========================
+   SCREEN 1
+========================= */
+
+.welcome-content {
+    max-width: 650px;
+}
+
+.heart-decoration {
+    font-size: 100px;
+    color: #a52c5c;
+    animation: heartbeat 1.5s infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.17); }
+}
+
+.welcome-content h1 {
+    font-size: clamp(45px, 8vw, 85px);
+    margin-bottom: 15px;
+}
+
+
+/* =========================
+   SCREEN 2
+   3D BIRTHDAY REVEAL
+========================= */
+
+.birthday-screen {
+    background: radial-gradient(circle, #fffafa, #ffe3e9);
+}
+
+.birthday-content {
+    position: relative;
+    z-index: 2;
+}
+
+.date-title {
+    font-size: clamp(18px, 3vw, 28px);
+    letter-spacing: 5px;
+    color: #8c1646;
+    margin-bottom: 15px;
+}
+
+.birthday-number {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(150px, 25vw, 250px);
+    font-weight: 800;
+    line-height: 1;
+    color: #a52258;
+
+    text-shadow:
+        1px 1px 0 #76113a,
+        2px 2px 0 #76113a,
+        3px 3px 0 #76113a,
+        4px 4px 0 #76113a,
+        5px 5px 0 #76113a,
+        6px 6px 0 #76113a,
+        7px 7px 0 #76113a,
+        8px 8px 0 #76113a,
+        15px 18px 20px #71183d40;
+
+    animation: numberReveal 2s ease both;
+}
+
+@keyframes numberReveal {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) rotateY(90deg);
+    }
+
+    70% {
+        transform: scale(1.12) rotateY(-10deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) rotateY(0);
+    }
+}
+
+.birthday-heading {
+    font-size: clamp(30px, 5vw, 52px);
+    margin-top: 10px;
+}
+
+.birthday-heading span {
+    color: #a52258;
+    display: block;
+}
+
+.floating-hearts {
+    color: #a52258;
+    font-size: 25px;
+    letter-spacing: 15px;
+    margin: 20px;
+    animation: heartbeat 1.4s infinite;
+}
+
+.confetti-container {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.confetti-piece {
+    position: absolute;
+    top: -15px;
+    width: 9px;
+    height: 13px;
+    background: #c44b79;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+
+/* =========================
+   SCREEN 3
+   PROPOSAL
+========================= */
+
+.proposal-content {
+    width: min(650px, 100%);
+}
+
+.ring {
+    font-size: 75px;
+    margin-bottom: 15px;
+    animation: ringFloat 2s infinite ease-in-out;
+}
+
+@keyframes ringFloat {
+    50% { transform: translateY(-12px) rotate(8deg); }
+}
+
+.proposal-content h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin-bottom: 20px;
+}
+
+.proposal-content h2 {
+    color: #8c1646;
+    font-size: clamp(23px, 4vw, 36px);
+}
+
+.proposal-buttons {
+    position: relative;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 25px;
+}
+
+.yes-button, .no-button {
+    border: none;
+    border-radius: 40px;
+    padding: 15px 35px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.yes-button {
+    background: #8c1646;
+    color: white;
+    box-shadow: 0 8px 20px #8c164630;
+}
+
+.yes-button:hover {
+    transform: scale(1.1);
+}
+
+.no-button {
+    background: white;
+    color: #8c1646;
+    border: 1px solid #edcbd6;
+    position: relative;
+    z-index: 5;
+}
+
+.small-note {
+    font-size: 11px;
+    color: #a65a70;
+    margin-top: 20px;
+}
+
+
+/* =========================
+   SCREEN 4
+   YES RESPONSE
+========================= */
+
+.yes-content {
+    max-width: 650px;
+}
+
+.big-heart {
+    font-size: 85px;
+    animation: heartbeat 1.3s infinite;
+}
+
+.yes-content h1 {
+    font-size: clamp(40px, 6vw, 65px);
+    color: #8c1646;
+    margin: 15px 0 25px;
+}
+
+.message-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #f2d9e1;
+    box-shadow: 0 10px 35px #0000000a;
+}
+
+.message-card p {
+    font-size: 14px;
+    line-height: 2;
+    color: #725d64;
+    margin: 12px 0;
+}
+
+
+/* =========================
+   SCREEN 5
+   MEMORIES GALLERY
+========================= */
+
+.memories-content {
+    width: min(900px, 100%);
+}
+
+.memories-content h1 {
+    font-size: clamp(32px, 5vw, 48px);
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.photo-card {
+    height: 220px;
+    background: white;
+    border: 8px solid white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px #00000012;
+    transform: rotate(-2deg);
+    transition: 0.3s;
+}
+
+.photo-card:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.photo-card:hover {
+    transform: rotate(0) scale(1.05);
+    z-index: 2;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-placeholder {
+    display: none;
+    width: 100%;
+    height: 100%;
+    background: #ffe5eb;
+    place-items: center;
+    font-size: 50px;
+}
+
+.personal-message {
+    background: white;
+    border-radius: 18px;
+    padding: 20px;
+    margin: 15px auto;
+    border: 1px solid #f2d9e1;
+}
+
+.personal-message h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.personal-message > p:last-child {
+    color: #806a72;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   SCREEN 6
+   BIRTHDAY CAKE
+========================= */
+
+.cake-content {
+    width: min(600px, 100%);
+}
+
+.cake-content h1 {
+    font-size: clamp(40px, 6vw, 65px);
+    color: #8c1646;
+}
+
+.cake-illustration {
+    width: 230px;
+    margin: 55px auto 25px;
+    position: relative;
+}
+
+.candles {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    position: relative;
+    z-index: 2;
+    height: 45px;
+}
+
+.candle {
+    width: 12px;
+    height: 42px;
+    background: repeating-linear-gradient(
+        45deg,
+        #a52258,
+        #a52258 5px,
+        white 5px,
+        white 10px
+    );
+    border-radius: 3px 3px 0 0;
+    position: relative;
+}
+
+.flame {
+    position: absolute;
+    top: -23px;
+    left: 2px;
+    width: 9px;
+    height: 18px;
+    background: #ffad33;
+    border-radius: 50% 50% 40% 40%;
+    box-shadow: 0 0 18px #ffad33;
+    animation: flicker 0.6s infinite alternate;
+}
+
+@keyframes flicker {
+    from { transform: scale(1) rotate(-5deg); }
+    to { transform: scale(0.8) rotate(5deg); }
+}
+
+.cake-top {
+    height: 45px;
+    background: #a52258;
+    border-radius: 50% 50% 10px 10px;
+}
+
+.cake-middle {
+    height: 55px;
+    background: #e4a3b7;
+    border-radius: 0 0 15px 15px;
+}
+
+.cake-bottom {
+    height: 45px;
+    background: #8c1646;
+    border-radius: 0 0 20px 20px;
+}
+
+.candles.blown .flame {
+    display: none;
+}
+
+.cake-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#musicButton {
+    background: white;
+    color: #8c1646;
+    border: 1px solid #edcbd6;
+}
+
+#wishMessage {
+    color: #8c1646;
+    font-family: "Playfair Display", serif;
+    font-size: 21px;
+    margin-top: 20px;
+}
+
+
+/* =========================
+   PAGE INDICATORS
+========================= */
+
+.page-dots {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 20;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #e6bdca;
+    transition: 0.3s;
+}
+
+.active-dot {
+    width: 25px;
+    border-radius: 10px;
+    background: #8c1646;
+}
+
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media(max-width: 650px) {
+
+    .screen {
+        padding: 25px 18px 65px;
+    }
+
+    .description {
+        font-size: 12px;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .photo-card {
+        height: 150px;
+    }
+
+    .message-card {
+        padding: 20px;
+    }
+
+    .message-card p {
+        font-size: 12px;
+    }
+
+    .proposal-buttons {
+        gap: 15px;
+    }
+
+    .yes-button, .no-button {
+        padding: 13px 25px;
+    }
+
+    .cake-illustration {
+        margin-top: 45px;
+    }
+
+    .main-button {
+        padding: 13px 20px;
+        font-size: 11px;
+    }
+
+}
+
+@media(max-height: 650px) {
+
+    .screen {
+        padding-top: 15px;
+        padding-bottom: 45px;
+    }
+
+    .heart-decoration {
+        font-size: 65px;
+    }
+
+    .birthday-number {
+        font-size: 125px;
+    }
+
+    .photo-card {
+        height: 130px;
+    }
+
+    .cake-illustration {
+        margin-top: 25px;
+        margin-bottom: 15px;
+        transform: scale(0.8);
+    }
+
+}
+
+/* ==============================
+   SINGLE PHOTO MEMORY PAGES
+============================== */
+
+.memories-screen {
+    background: #fff0f1;
+}
+
+.single-memory {
+    width: min(650px, 100%);
+    margin: auto;
+    text-align: center;
+    padding: 15px;
+}
+
+.single-memory h1 {
+    font-size: clamp(32px, 5vw, 55px);
+    margin-bottom: 25px;
+}
+
+
+.single-photo-frame {
+    width: min(420px, 88vw);
+    height: min(520px, 60vh);
+    min-height: 280px;
+    margin: 0 auto 20px;
+    padding: 8px;
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px #8c164625;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.single-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 16px;
+    display: block;
+}
+
+.memory-count {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #a65a70;
+    margin: 15px 0;
+}
+
+.single-memory h2 {
+    font-size: clamp(23px, 4vw, 32px);
+    margin-bottom: 12px;
+}
+
+.memory-message {
+    max-width: 480px;
+    margin: 0 auto 25px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: #806a72;
+}
+
+#memoryNext {
+    margin-top: 10px;
+    min-width: 180px;
+}
+
+.memory-enter {
+    animation: memoryEnter 0.6s ease;
+}
+
+@keyframes memoryEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media(max-width: 650px) {
+
+    .single-photo-frame {
+        width: min(300px, 85vw);
+        height: min(350px, 43vh);
+    }
+
+    .single-memory {
+        padding: 10px;
+    }
+
+    .memory-message {
+        font-size: 13px;
+    }
+
+}
+
+/* WEDDING SCREENS */
+
+.wedding-screen {
+    min-height: 100vh;
+    width: 100%;
+    padding: 45px 20px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: #fff0f2;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.wedding-screen.active {
+    display: flex;
+}
+
+.wedding-content,
+.celebration {
+    width: min(850px, 100%);
+    margin: auto;
+}
+
+.wedding-label {
+    color: #a34d69;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.wedding-content h1,
+.celebration h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 6vw, 58px);
+    color: #38212b;
+}
+
+.dolls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 30px auto;
+}
+
+.doll {
+    background: white;
+    padding: 25px 12px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px #8c164625;
+}
+
+.doll-image {
+    font-size: 75px;
+    margin: 10px;
+    animation: dollFloat 2s ease-in-out infinite;
+}
+
+@keyframes dollFloat {
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.doll h3 {
+    color: #70243f;
+}
+
+.thumbprint {
+    width: 75px;
+    height: 75px;
+    border: 3px dashed #a32b59;
+    border-radius: 50%;
+    background: #fff0f2;
+    font-size: 35px;
+    cursor: pointer;
+    margin: 12px;
+    display: inline-grid;
+    place-items: center;
+}
+
+.thumbprint.signed {
+    border: 3px solid #a32b59;
+    background: #f9dce5;
+}
+
+.certificate {
+    background: white;
+    border: 3px double #a32b59;
+    border-radius: 20px;
+    padding: 25px;
+    margin-top: 25px;
+    box-shadow: 0 10px 30px #8c164625;
+}
+
+.certificate h2 {
+    color: #8c1646;
+    font-family: Georgia, serif;
+}
+
+.certificate p {
+    color: #765b65;
+    line-height: 1.8;
+}
+
+.celebration {
+    position: relative;
+    background: white;
+    padding: 35px 25px;
+    border-radius: 30px;
+    box-shadow: 0 15px 40px #8c164625;
+    overflow: hidden;
+}
+
+.wedding-ring {
+    font-size: 75px;
+    animation: ringBounce 1.5s infinite;
+}
+
+@keyframes ringBounce {
+    50% {
+        transform: scale(1.2) rotate(10deg);
+    }
+}
+
+.celebration h2 {
+    color: #8c1646;
+    font-family: Georgia, serif;
+    font-size: clamp(23px, 4vw, 35px);
+}
+
+.couple-dolls {
+    font-size: 65px;
+    margin: 25px;
+}
+
+.celebration p {
+    color: #765b65;
+    font-size: 18px;
+    line-height: 1.9;
+    max-width: 650px;
+    margin: 20px auto;
+}
+
+.celebration h3 {
+    color: #8c1646;
+}
+
+.confetti-piece {
+    position: fixed;
+    top: -20px;
+    z-index: 9999;
+    pointer-events: none;
+    animation: confettiFall 4s linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .dolls {
+        gap: 10px;
+    }
+
+    .doll {
+        padding: 18px 7px;
+    }
+
+    .doll-image {
+        font-size: 55px;
+    }
+
+    .certificate {
+        padding: 18px;
+    }
+
+    .wedding-screen {
+        padding: 25px 12px;
+    }
+}
+.wish-reveal-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 30px auto;
+}
+
+.wish-reveal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 16px 28px;
+    border: 1px solid #f3b7ca;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #a81752, #d83e78);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(151, 24, 78, 0.22);
+    transition: all 0.3s ease;
+    animation: wishGlow 2s infinite ease-in-out;
+}
+
+.wish-reveal-btn:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 15px 35px rgba(151, 24, 78, 0.35);
+}
+
+.wish-heart {
+    font-size: 30px;
+    animation: heartBeat 1.2s infinite;
+}
+
+.wish-button-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.wish-button-text small {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: normal;
+    margin-top: 5px;
+    opacity: 0.85;
+}
+
+.wish-arrow {
+    font-size: 24px;
+    transition: transform 0.3s ease;
+}
+
+.wish-reveal-btn:hover .wish-arrow {
+    transform: translateX(6px);
+}
+
+@keyframes wishGlow {
+    0%, 100% {
+        box-shadow: 0 8px 22px rgba(151, 24, 78, 0.2);
+    }
+    50% {
+        box-shadow: 0 12px 32px rgba(216, 62, 120, 0.4);
+    }
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@media (max-width: 600px) {
+    .wish-reveal-btn {
+        padding: 13px 18px;
+        gap: 10px;
+    }
+
+    .wish-button-text {
+        font-size: 16px;
+    }
+}
+/* Center the birthday cake screen */
+#screen6.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 40px 20px;
+}
+
+/* Center the cake content */
+#screen6 > div:first-of-type {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Center birthday buttons */
+#screen6 .cake-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    width: 100%;
+    margin: 25px auto;
+}
+
+/* Center the wish message */
+#screen6 #wishMessage {
+    text-align: center;
+    width: 100%;
+}
+
+/* Center the surprise button */
+#screen6 .wish-reveal-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin: 25px auto;
+}
+
+@media (max-width: 600px) {
+    #screen6.active {
+        padding: 30px 15px;
+    }
+
+    #screen6 .cake-buttons {
+        flex-direction: column;
+    }
+}
+/* FINAL LOVE LETTER SCREEN */
+
+.letter-screen {
+    background: linear-gradient(135deg, #fff0f3, #ffe0e9);
+    min-height: 100vh;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.letter-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.letter-small-heading {
+    color: #a81752;
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.letter-container h1 {
+    color: #94164e;
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 6vw, 55px);
+}
+
+.letter-intro {
+    color: #856b76;
+    margin-bottom: 40px;
+}
+
+/* Envelope */
+
+.envelope-wrapper {
+    cursor: pointer;
+    margin: 40px auto;
+    width: 220px;
+}
+
+.envelope {
+    width: 200px;
+    height: 130px;
+    background: #c83d76;
+    margin: auto;
+    position: relative;
+    border-radius: 8px;
+    box-shadow: 0 12px 25px #a8175230;
+    transition: transform 0.4s;
+}
+
+.envelope:hover {
+    transform: translateY(-8px);
+}
+
+.envelope-body {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 45px;
+    z-index: 2;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 100px solid transparent;
+    border-right: 100px solid transparent;
+    border-top: 75px solid #94164e;
+    transform-origin: top;
+    transition: transform 0.6s;
+    z-index: 3;
+}
+
+.envelope-hint {
+    color: #94164e;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+/* Letter paper */
+
+.love-letter {
+    display: none;
+    max-width: 680px;
+    margin: 35px auto;
+}
+
+.love-letter.show-letter {
+    display: block;
+    animation: letterReveal 1s ease forwards;
+}
+
+.letter-paper {
+    background: #fffdf8;
+    padding: clamp(25px, 5vw, 55px);
+    border-radius: 12px;
+    box-shadow: 0 15px 45px #94164e20;
+    text-align: left;
+    border: 1px solid #f3d6df;
+}
+
+.letter-date {
+    color: #a81752;
+    font-style: italic;
+}
+
+.letter-paper h2 {
+    color: #94164e;
+    font-family: Georgia, serif;
+}
+
+.letter-paper p {
+    color: #69535c;
+    line-height: 1.9;
+    font-size: 15px;
+    margin: 20px 0;
+}
+
+.letter-ending {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.letter-signature {
+    text-align: right;
+    color: #a81752 !important;
+    font-family: Georgia, serif;
+    font-size: 18px !important;
+}
+
+@keyframes letterReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Button on wedding screen */
+
+.letter-start-btn {
+    display: block;
+    margin: 35px auto;
+    padding: 16px 30px;
+    background: linear-gradient(135deg, #a81752, #dc5489);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px #a8175230;
+    transition: 0.3s;
+}
+
+.letter-start-btn:hover {
+    transform: translateY(-5px);
+}
+
+@media(max-width: 600px) {
+    .letter-paper {
+        padding: 25px 20px;
+    }
+
+    .letter-paper p {
+        font-size: 14px;
+    }
+}
